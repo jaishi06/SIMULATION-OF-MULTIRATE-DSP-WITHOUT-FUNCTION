@@ -8,13 +8,15 @@ To perform and verify multirate DSP without function using SCILAB.
 PC installed with SCILAB. 
 
 ## PROGRAM : 
-```python
+ ```
+clear;
 clc;
 close;
 n = 0:%pi/50:2*%pi;
-x = sin(%pi*n); 
+x = sin(%pi*n); //original signal
 M=input('Enter the downsampling factor');
 L=input('Enter the upsampling factor');
+//Down Sampling
 downsampling_x = x(1:M:length(x));
 disp(x,'Input signal x(n)=');
 disp(downsampling_x,'Downsampled Signal');
@@ -25,6 +27,7 @@ xtitle('original singal')
 subplot(2,1,2)
 plot2d3(1:length(downsampling_x),downsampling_x);
 xtitle('Downsampled Signal by a factor of M');
+//Upsampling
 upsampling_x=[];
 for i=1:length(x)
 upsampling_x(1,L*i)=x(i);
@@ -39,12 +42,14 @@ subplot(2,1,2);
 plot2d3(upsampling_x);
 title('Upsampled Signal by a factor of L');
 ```
-## OUTPUT: 
-<img width="1033" height="590" alt="image" src="https://github.com/user-attachments/assets/16ea0cb7-6104-4c4d-a4fd-c352624acdf3" />
 
-<img width="1018" height="578" alt="image" src="https://github.com/user-attachments/assets/5fc1c636-5405-4992-b66b-0ec4d809cad6" />
+## OUTPUT: 
+
+<img width="773" height="727" alt="image" src="https://github.com/user-attachments/assets/8e109f23-0b3f-4fbe-bd2e-b981398c52cb" />
 
 
 ## RESULT: 
+
+Thus the decimation process by a factor M and interpolation process by a factor L using SCILAB was implemented
 Thus the decimation process by a factor M and interpolation process by a factor L using 
 SCILAB was implemented. 
